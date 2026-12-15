@@ -1,0 +1,5 @@
+linha,meses,taxa,deposito,valor_final,campo_calculado,resultado_esperado
+1,(vazio),1,50,"364,50",meses,7
+2,9,(vazio),100,"946,30",taxa,"1,001659"
+3,6,"0,85",(vazio),8500,deposito,"1.375,17"
+4,8,"1,2",150,(vazio),valor_final,"1.266,65"

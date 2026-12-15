@@ -1,0 +1,5 @@
+linha,meses,taxa,capital_atual,valor_final,campo_calculado,resultado_esperado
+1,(vazio),"1,05",350,"449,70",meses,24
+2,6,(vazio),800,950,taxa,"2,905583"
+3,7,"1,5",(vazio),2500,capital_atual,"2.252,57"
+4,11,"0,88",500,(vazio),valor_final,"550,59"

@@ -1,0 +1,6 @@
+linha,motivo,meses,taxa,prestacao,valor_financiado
+1,letras no lugar de número,abc,"1,99",(vazio),1290
+2,valor financiado negativo,4,"1,99",(vazio),-1290
+3,total pago menor que a dívida,10,(vazio),50,1000
+4,número de meses quebrado,"2,5","1,99",(vazio),1290
+5,prestação menor que os juros,(vazio),10,50,1000

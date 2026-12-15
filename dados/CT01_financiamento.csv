@@ -1,0 +1,7 @@
+linha,meses,taxa,prestacao,valor_financiado,campo_calculado,resultado_esperado
+1,(vazio),1,"261,50",2000,meses,8
+2,10,(vazio),86,750,taxa,"2,569024"
+3,4,"1,99",(vazio),1290,prestacao,"338,70"
+4,24,"1,99",935,(vazio),valor_financiado,"17.704,57"
+5,12,2,(vazio),5000,prestacao,"472,80"
+6,1,1,(vazio),1000,prestacao,"1.010,00"
