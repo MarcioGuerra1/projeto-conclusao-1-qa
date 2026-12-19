@@ -85,7 +85,7 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 24 meses e taxa 1,99. 3) No valor da prestação, digitei 935, igual ao exemplo que aparece na própria tela do site ("Valor da prestação = 935"). 4) Cliquei em Calcular.
 - **O que eu esperava:** Que o campo ficasse com 935,00, como no exemplo do site.
 - **O que aconteceu:** O campo mostrou 9,35, porque ele tem máscara de moeda: os dois últimos números viram centavos. Ao clicar em Calcular, o site usou 9,35 e mostrou valor financiado de 177,05, em vez de 17.704,57, sem nenhum aviso. Quem segue o exemplo do site, sem digitar os centavos, informa um valor 100 vezes menor. Depois refiz a linha com 935,00.
-- **Evidência:** [vídeo do CT01](https://www.loom.com/share/2bf1b54d56cb41b3a58fe6aa0cc008c9), minuto 3:26
+- **Evidência:** [vídeo do CT01](https://www.loom.com/share/2bf1b54d56cb41b3a58fe6aa0cc008c9), minutos 3:26 (9,35 no campo da prestação) e 3:31 (valor financiado de 177,05)
 
 ### BUG-10: Botão Limpar não apaga a mensagem de erro
 

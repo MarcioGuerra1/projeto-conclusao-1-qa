@@ -6,6 +6,8 @@ Em cada caso, repito os mesmos passos para cada linha da tabela, mudando só os 
 
 **De onde vêm os dados:** usei os exemplos que aparecem na própria tela do site (CT01 linhas 1 a 4, CT02 e CT03). As linhas 5 e 6 do CT01 são dados meus. Os resultados esperados vêm da conta de juros compostos, que é a mesma informada pelo site.
 
+**Como digitar os valores em reais:** os campos de dinheiro do site têm máscara de moeda, e os dois últimos números viram centavos. Por isso, para seguir as tabelas, os valores em reais precisam ser digitados com os centavos (por exemplo, 935,00 em vez de 935). Sem os centavos, o valor fica 100 vezes menor (BUG-09).
+
 ## CT01: Financiamento com prestações fixas
 
 - **Objetivo:** quero confirmar que, quando informo 3 valores, a calculadora encontra o 4º corretamente.

@@ -1,6 +1,6 @@
 # Projeto de Conclusão 1: Planejamento e Análise de Testes
 
-**Aluno:** Marcio Guerra · **Curso:** Iterasys
+**Aluno:** Marcio Guerra
 
 **Aplicação testada:** [Calculadora do Cidadão, Banco Central do Brasil](https://www3.bcb.gov.br/CALCIDADAO/jsp/index.jsp), um serviço público e gratuito, sem login.
 
