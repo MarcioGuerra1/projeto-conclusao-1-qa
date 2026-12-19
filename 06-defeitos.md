@@ -10,7 +10,7 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 
 | Teste | Vídeo | Resultado |
 |---|---|---|
-| CT01 | [Loom](https://www.loom.com/share/91a2e942e4634c2697ff03b03d7eaebe) | 5 linhas passaram, 1 falhou (BUG-06) |
+| CT01 | [Loom](https://www.loom.com/share/2bf1b54d56cb41b3a58fe6aa0cc008c9) | 5 linhas passaram, 1 falhou (BUG-06) |
 | CT01, linha 4 (repetição) | [Loom](https://www.loom.com/share/0761aa7e23f049638fde940a17101c91) | BUG-06 |
 | CT02 | [Loom](https://www.loom.com/share/af7f981b129c4727bd34ae1c712604e8) | 4 linhas passaram |
 | CT03 | [Loom](https://www.loom.com/share/e847fdb70df6433f8fed5f528b300d15) | 4 linhas passaram |
@@ -28,10 +28,10 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 
 - **Severidade:** Alta
 - **Origem:** CEN03, linha 2
-- **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 4 meses, taxa 1.99 (com ponto) e valor financiado 1.290,00. 3) Cliquei em Calcular.
+- **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 4 meses. 3) No campo da taxa, digitei 1.99, com ponto. 4) Informei o valor financiado de 1.290,00. 5) Cliquei em Calcular.
 - **O que eu esperava:** Prestação de 338,70 ou uma mensagem pedindo para usar vírgula.
-- **O que aconteceu:** O campo da taxa descarta o ponto ao digitar, e 1.99 vira 199. O site calcula com taxa de 199,000000%, prestação de 2.599,63 e juros de 9.108,52, sem nenhum aviso.
-- **Evidência:** [BUG-01.png](evidencias/BUG-01.png) e [vídeo do CEN03](https://www.loom.com/share/96345c34c4294a29a6e25be8690fa71e), minuto 1:15
+- **O que aconteceu:** O campo não aceitou o ponto e ficou com 199 (minuto 1:47). O site calculou com taxa de 199,000000%, prestação de 2.599,63 e juros de 9.108,52, sem nenhum aviso (minuto 2:14).
+- **Evidência:** [BUG-01.png](evidencias/BUG-01.png) e [vídeo do CEN03](https://www.loom.com/share/96345c34c4294a29a6e25be8690fa71e), minutos 1:47 e 2:14
 
 ### BUG-02: Valor financiado negativo é aceito quando colado com o mouse
 
@@ -40,7 +40,7 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 4 meses e taxa 1,99. 3) No valor financiado, tentei digitar o sinal de menos e colar -1290 com Ctrl + V. Nas duas vezes, o campo não aceitou. 4) Colei -1290 com o botão direito do mouse → Colar. 5) Cliquei em Calcular.
 - **O que eu esperava:** Mensagem de erro, porque não existe financiamento de valor negativo.
 - **O que aconteceu:** Colando com o mouse, o valor negativo entrou. O site calculou prestação de -338,70 e total de -1.354,80, com -64,80 de juros. Ele tenta bloquear o sinal de menos, mas deixa passar pelo Colar do mouse.
-- **Evidência:** [BUG-02.png](evidencias/BUG-02.png) e [vídeo do CEN02, parte 1](https://www.loom.com/share/8d42fec941db4ab6a903fb551da0891b), minuto 3:00
+- **Evidência:** [BUG-02.png](evidencias/BUG-02.png) e [vídeo do CEN02, parte 1](https://www.loom.com/share/8d42fec941db4ab6a903fb551da0891b): minuto 2:34 (campo vazio depois das tentativas pelo teclado), 2:59 (-1290 colado no campo) e 3:15 (resultado negativo)
 
 ### BUG-03: Juros negativos quando o total pago é menor que a dívida
 
@@ -58,7 +58,7 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 2,5 meses, taxa 1,99 e valor financiado 1.290,00. 3) Cliquei em Calcular.
 - **O que eu esperava:** Mensagem pedindo um número inteiro de meses, porque a prestação é mensal.
 - **O que aconteceu:** Calcula prestação de 534,06 para "2,50 parcelas".
-- **Evidência:** [BUG-04.png](evidencias/BUG-04.png) e [vídeo do CEN02, parte 1](https://www.loom.com/share/8d42fec941db4ab6a903fb551da0891b), minuto 4:10
+- **Evidência:** [BUG-04.png](evidencias/BUG-04.png) e [vídeo do CEN02, parte 1](https://www.loom.com/share/8d42fec941db4ab6a903fb551da0891b), minuto 4:14
 
 ### BUG-05: Taxa de 0% é tratada como campo vazio
 
@@ -66,8 +66,8 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **Origem:** CEN03, linha 4
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 10 meses, taxa 0 e valor financiado 1.000,00. 3) Cliquei em Calcular.
 - **O que eu esperava:** Prestação de 100,00, porque 1000 em 10 vezes sem juros dá 100. Ou uma mensagem dizendo que não aceita taxa zero.
-- **O que aconteceu:** Mensagem "Informe 3 valores e pressione o botão 'Calcular' para obter o 4º", mas eu tinha informado os 3.
-- **Evidência:** [BUG-05.png](evidencias/BUG-05.png) e [vídeo do CEN03](https://www.loom.com/share/96345c34c4294a29a6e25be8690fa71e), minuto 3:12
+- **O que aconteceu:** O site mostrou a mensagem "Informe 3 valores e pressione o botão 'Calcular' para obter o 4º", mas eu tinha informado os 3. Na tela, o campo da taxa ficou 0,000000 e o campo da prestação ficou 0,00 (minuto 3:56).
+- **Evidência:** [BUG-05.png](evidencias/BUG-05.png) e [vídeo do CEN03](https://www.loom.com/share/96345c34c4294a29a6e25be8690fa71e), minuto 3:56
 
 ### BUG-06: Diferença de 1 centavo no valor financiado
 
@@ -78,14 +78,14 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **O que aconteceu:** 17.704,56. Os juros também mudaram 1 centavo: 4.735,44 em vez de 4.735,43.
 - **Evidência:** [BUG-06-excel.png](evidencias/BUG-06-excel.png) e [vídeo da linha 4 do CT01](https://www.loom.com/share/0761aa7e23f049638fde940a17101c91), minuto 0:44
 
-### BUG-09: Valor digitado sem centavos (1290) vira 12,90
+### BUG-09: Valor digitado sem centavos (935) vira 9,35
 
 - **Severidade:** Média
-- **Origem:** CT01, linha 4 (encontrei ao digitar 935, que virou 9,35)
-- **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 4 meses e taxa 1,99. 3) No valor financiado, digitei 1290, igual ao exemplo que aparece na própria tela do site ("Valor financiado = 1290"). 4) Cliquei em Calcular.
-- **O que eu esperava:** Que o site usasse 1.290,00, como no exemplo dele.
-- **O que aconteceu:** O campo tem máscara de moeda: os dois últimos números viram centavos. O valor ficou 12,90 e a prestação, 3,39, em vez de 338,70, sem aviso. Quem segue o exemplo do site recebe um resultado errado.
-- **Evidência:** [vídeo do CT01](https://www.loom.com/share/91a2e942e4634c2697ff03b03d7eaebe), minuto 4:32 (935 digitado vira 9,35)
+- **Origem:** CT01, linha 4, primeira tentativa (encontrei durante a execução do caso de teste)
+- **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 24 meses e taxa 1,99. 3) No valor da prestação, digitei 935, igual ao exemplo que aparece na própria tela do site ("Valor da prestação = 935"). 4) Cliquei em Calcular.
+- **O que eu esperava:** Que o campo ficasse com 935,00, como no exemplo do site.
+- **O que aconteceu:** O campo mostrou 9,35, porque ele tem máscara de moeda: os dois últimos números viram centavos. Ao clicar em Calcular, o site usou 9,35 e mostrou valor financiado de 177,05, em vez de 17.704,57, sem nenhum aviso. Quem segue o exemplo do site, sem digitar os centavos, informa um valor 100 vezes menor. Depois refiz a linha com 935,00.
+- **Evidência:** [vídeo do CT01](https://www.loom.com/share/2bf1b54d56cb41b3a58fe6aa0cc008c9), minuto 3:26
 
 ### BUG-10: Botão Limpar não apaga a mensagem de erro
 
@@ -113,7 +113,7 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 4 meses e taxa 1,99. 3) No valor financiado, digitei 1290.50 pelo teclado: a máscara de moeda ignorou o ponto e o valor ficou 1.290,50, que é o certo. 4) Limpei, colei 1290.50 com o botão direito do mouse → Colar e cliquei em Calcular.
 - **O que eu esperava:** Que o site usasse 1.290,50 ou avisasse que o formato estava errado.
 - **O que aconteceu:** Colando, o valor financiado virou 129.050,00 e a prestação, 33.883,40, sem aviso. Pelo teclado a máscara protege o campo, mas pelo Colar do mouse não, igual ao BUG-02.
-- **Evidência:** [BUG-07.png](evidencias/BUG-07.png) e [vídeo do EXP-01 e EXP-02](https://www.loom.com/share/aa01f537208641cbb1ffd266c66597fc)
+- **Evidência:** [BUG-07.png](evidencias/BUG-07.png) e [vídeo do EXP-01 e EXP-02](https://www.loom.com/share/aa01f537208641cbb1ffd266c66597fc), minuto 2:32
 
 ### BUG-08: Número de parcelas aparece com casas decimais
 
@@ -122,7 +122,7 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) Informei 4 meses, taxa 1,99 e valor financiado 1.290,00. 3) Cliquei em Calcular e li a frase do resultado.
 - **O que eu esperava:** "O total desse financiamento de 4 parcelas...".
 - **O que aconteceu:** "O total desse financiamento de 4,00 parcelas...".
-- **Evidência:** [BUG-08.png](evidencias/BUG-08.png) e [vídeo do EXP-01 e EXP-02](https://www.loom.com/share/aa01f537208641cbb1ffd266c66597fc). O mesmo texto aparece no [vídeo do EXP-04](https://www.loom.com/share/99fb2751dd4043ebb63ed5689daddc24), minuto 2:52
+- **Evidência:** [BUG-08.png](evidencias/BUG-08.png) e [vídeo do EXP-01 e EXP-02](https://www.loom.com/share/aa01f537208641cbb1ffd266c66597fc), minuto 4:04. O mesmo texto aparece no [vídeo do EXP-04](https://www.loom.com/share/99fb2751dd4043ebb63ed5689daddc24), minuto 2:52
 
 ### BUG-11: A página não se adapta à tela do celular
 
@@ -130,8 +130,8 @@ Não usei um documento com as regras de validação do site. Por isso, quando di
 - **Origem:** EXP-04 (risco R7)
 - **O que fiz:** 1) Abri Financiamento com prestações fixas. 2) No Chrome, abri a simulação de celular (F12 e Ctrl + Shift + M), escolhi iPhone SE (375 x 667) e zoom de 100%. 3) Informei 4 meses, taxa 1,99 e valor financiado 1.290,00. 4) Cliquei em Calcular.
 - **O que eu esperava:** Uma página adaptada ao celular, com letras legíveis e campos fáceis de tocar.
-- **O que aconteceu:** A página mostra o layout do computador encolhido. Letras, campos e botões ficam muito pequenos, e precisei aumentar o zoom para 150% para conseguir usar. O cálculo funciona e dá 338,70, mas a tela é difícil de usar. A Correção de valores tem o mesmo comportamento.
-- **Evidência:** [vídeo do EXP-04](https://www.loom.com/share/99fb2751dd4043ebb63ed5689daddc24)
+- **O que aconteceu:** A página mostra o layout do computador encolhido. Letras, campos e botões ficam muito pequenos, e precisei aumentar o zoom para 150% para conseguir usar. O cálculo funciona e dá 338,70, mas a tela é difícil de usar.
+- **Evidência:** [vídeo do EXP-04](https://www.loom.com/share/99fb2751dd4043ebb63ed5689daddc24), minuto 1:43 (layout do computador encolhido na tela estreita) e minuto 2:52 (cálculo com prestação de 338,70)
 
 ### EXP-03: Datas na Correção de valores (sem defeito)
 
@@ -148,9 +148,9 @@ Usei o índice IGP-M (FGV) só para conseguir executar o cálculo. O foco foi a 
 
 ### EXP-05: Botões Imprimir e Voltar (sem defeito)
 
-Fiz o cálculo de 4 meses, taxa 1,99 e valor financiado 1.290,00 (prestação de 338,70). O botão Imprimir abriu a pré-visualização com os valores e o resultado. O botão Voltar levou para a página inicial da Calculadora do Cidadão, onde ficam as calculadoras.
+Fiz o cálculo de 4 meses, taxa 1,99 e valor financiado 1.290,00 (prestação de 338,70). O botão Imprimir abriu a pré-visualização em 1 folha, com 4 meses, taxa 1,990000%, prestação 338,70, valor financiado 1.290,00 e a frase do resultado (total de 1.354,80 reais, sendo 64,80 de juros). A frase sai com "4,00 parcelas", o mesmo texto do BUG-08. O botão Voltar levou para a página inicial da Calculadora do Cidadão, onde ficam as calculadoras.
 
-**Evidência:** [vídeo do EXP-05](https://www.loom.com/share/82aaf82fb16d461e908e81b05b85d4ca)
+**Evidência:** [vídeo do EXP-05](https://www.loom.com/share/82aaf82fb16d461e908e81b05b85d4ca) e [print da pré-visualização da impressão](evidencias/EXP-05-imprimir.png)
 
 ## Sugestão de melhoria
 
